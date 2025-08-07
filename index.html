@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Transport and Logistic | Ride & Logistics</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" />
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">My Transport and Logistic</div>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#booking">Book a Ride</a></li>
+        <li><a href="#map-section">Map</a></li>
+        <li><a href="driver.html">Dashboard</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li>
+          <select id="languageSelector" class="btn">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="kn">ಕನ್ನಡ</option>
+          </select>
+        </li>
+        <li><button id="themeToggle" class="btn theme-btn">Toggle Theme</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <video autoplay loop muted playsinline class="background-video">
+      <source src="images/back.mp4" type="video/mp4" />
+    </video>
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1 id="heroTitle">Ride with Excellence</h1>
+      <p id="heroSubtitle">Your Reliable Partner in Transport & Logistics</p>
+      <a href="#booking" class="btn" id="bookNowBtn">Book Now</a>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="services">
+    <div class="container">
+      <h2 id="servicesTitle">Our Services</h2>
+      <div class="cards">
+        <div class="card service-card">
+          <a href="fastPickup.html">
+            <img src="images/your-image-1.jpg" alt="Fast Pickup" />
+            <h3>Fast Pickup</h3>
+            <p>Experience rapid and reliable ride pickups anytime, anywhere.</p>
+          </a>
+        </div>
+        <div class="card service-card">
+          <a href="safeJourney.html">
+            <img src="images/your-image-2.jpg" alt="Safe Journey" />
+            <h3>Safe Journey</h3>
+            <p>Safety is our priority with well-trained drivers and secure rides.</p>
+          </a>
+        </div>
+        <div class="card service-card">
+          <a href="logistics.html">
+            <img src="images/your-image-3.jpg" alt="Logistics Solutions" />
+            <h3>Logistics Solutions</h3>
+            <p>Seamless logistics support tailored for your business needs.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Modal -->
+  <div id="serviceModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalContent"></p>
+    </div>
+  </div>
+
+  <!-- Booking Section -->
+  <section id="booking" class="booking">
+    <div class="container">
+      <h2>Book Your Ride</h2>
+      <form id="bookingForm">
+        <select id="pickupInput" required>
+          <option value="">Select Pickup District</option>
+        </select>
+        <select id="dropInput" required>
+          <option value="">Select Drop District</option>
+        </select>
+        <input type="date" id="rideDate" required />
+        <input type="number" id="distanceInput" placeholder="Distance (km)" readonly required />
+        <button type="button" id="calculateFare" class="btn">Calculate Fare</button>
+        <p id="fareResult"></p>
+        <button type="submit" class="btn">Book Now</button>
+      </form>
+      <button id="proceedPayment" class="btn" style="margin-top:10px;">Proceed to Payment</button>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section id="map-section" class="map-section">
+    <div class="container">
+      <h2>Find Us on the Map</h2>
+      <div id="map" style="height:400px;"></div>
+    </div>
+  </section>
+
+  <!-- Chat Widget -->
+  <button id="chatToggle" class="btn chat-toggle">💬</button>
+  <div id="chatWindow">
+    <div id="chatMessages"></div>
+    <form id="chatForm">
+      <input type="text" id="chatMessage" placeholder="Type your message..." required />
+      <button type="submit" class="btn">Send</button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 My Transport and Logistic. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/realtime.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/multilanguage.js"></script>
+</body>
+</html>
